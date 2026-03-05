@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>领取调理方案</title>
+<style>
+body{margin:0;background:#f2f2f2;font-family:Arial;text-align:center;}
+.container{margin-top:60px;padding:20px;background:white;max-width:400px;margin:auto;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,0.1);}
+.avatar{width:80px;height:80px;border-radius:50%;margin:0 auto;display:block;margin-bottom:10px;}
+.name{font-size:20px;font-weight:bold;color:#222;margin-bottom:5px;}
+.desc{font-size:16px;color:#666;margin-bottom:15px;}
+.wechat{font-size:20px;color:#07c160;font-weight:bold;margin-bottom:20px;}
+.button{display:inline-block;background:#07c160;color:white;padding:14px 40px;font-size:18px;border-radius:10px;text-decoration:none;cursor:pointer;}
+.tip{margin-top:15px;font-size:14px;color:#999;}
+.counter{margin-top:10px;font-size:14px;color:#555;}
+</style>
+</head>
+<body>
+<div class="container">
+<img class="avatar" src="avatar.jpg" alt="头像">
+<div class="name">Otter健康顾问</div>
+<div class="desc">专注男性调理，提供科学调理方案，帮你恢复精力与体力</div>
+<div class="wechat" id="wechatID">微信号：otter888</div>
+<div class="button" onclick="copyAndRedirect()">复制微信号</div>
+<div class="tip">复制成功后自动尝试打开微信 → 添加好友</div>
+<div class="counter" id="clickCount">点击次数：0</div>
+</div>
+
+<script>
+var wechat="otter888"; // 修改为你的微信号
+var clicks = 0;
+
+function copyAndRedirect(){
+  navigator.clipboard.writeText(wechat).then(function(){
+    clicks++;
+    document.getElementById("clickCount").innerText = "点击次数：" + clicks;
+    alert("微信号已复制，尝试打开微信添加好友");
+    window.location.href = "weixin://";
+    setTimeout(function(){ window.location.href = "success.html"; }, 500);
+  }, function(){
+    alert("复制失败，请手动复制微信号");
+  });
+}
+</script>
+</body>
+</html>
